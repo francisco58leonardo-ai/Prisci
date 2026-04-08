@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisci.com | Atalhos e Segredos Tech</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root { --primary: #6366f1; --accent: #ec4899; --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+        
+        header { 
+            background: linear-gradient(135deg, #1e1b4b, #312e81); 
+            padding: 5rem 1rem; text-align: center; border-bottom: 3px solid var(--primary);
+        }
+
+        .logo { font-size: 3rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; color: white; }
+        .logo span { color: var(--primary); }
+
+        .search-container { margin: 25px auto; position: relative; max-width: 550px; }
+        #searchInput {
+            width: 100%; padding: 18px 25px; border-radius: 50px; border: 2px solid transparent;
+            font-size: 1.1rem; outline: none; transition: 0.3s; background: #f8fafc; color: #1e293b;
+        }
+        #searchInput:focus { border-color: var(--primary); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+
+        .dica-do-dia {
+            background: rgba(99, 102, 241, 0.1); border: 1px dashed var(--primary);
+            padding: 15px; border-radius: 10px; max-width: 600px; margin: 0 auto 30px;
+            font-style: italic; color: #cbd5e1;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .card { 
+            background: var(--card-bg); padding: 1.5rem; border-radius: 15px; 
+            border: 1px solid #334155; transition: 0.3s;
+        }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+
+        h2 { color: var(--primary); display: flex; align-items: center; gap: 10px; margin-top: 0; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 12px 0; border-bottom: 1px solid #334155; font-size: 0.95rem; }
+        code { background: #334155; color: #818cf8; padding: 3px 7px; border-radius: 5px; font-weight: bold; }
+        
+        footer { text-align: center; padding: 40px; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Prisci<span>.com</span></div>
+    <p>O teu dicionário de atalhos e truques digitais</p>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Pesquisar Windows, iPhone, Apps..." onkeyup="searchTech()">
+    </div>
+
+    <div class="dica-do-dia" id="dailyTip">
+        <i class="fas fa-lightbulb" style="color: #fbbf24;"></i> <span id="tipText">Carregando dica...</span>
+    </div>
+</header>
+
+<div class="container">
+    <div id="techGrid" class="grid">
+        
+        <div class="card" data-category="windows pc computador">
+            <h2><i class="fab fa-windows"></i> Windows</h2>
+            <ul>
+                <li><code>Win + Shift + T</code> Extrai texto de qualquer imagem (PowerToys).</li>
+                <li><code>Win + Alt + R</code> Grava a tua tela instantaneamente.</li>
+                <li><code>Ctrl + Shift + Esc</code> Abre o Gestor de Tarefas direto.</li>
+            </ul>
+        </div>
+
+        <div class="card" data-category="telemóvel celular iphone android">
+            <h2><i class="fas fa-mobile-alt"></i> Smartphone</h2>
+            <ul>
+                <li><strong>Scanner:</strong> No iPhone, segura o ícone "Notas" para escanear documentos.</li>
+                <li><strong>Android:</strong> Digite <code>*#06#</code> para ver o teu IMEI rapidamente.</li>
+                <li><strong>Brilho:</strong> Baixar o "Ponto Branco" no iPhone poupa bateria extrema.</li>
+            </ul>
+        </div>
+
+        <div class="card" data-category="whatsapp redes sociais instagram">
+            <h2><i class="fas fa-share-nodes"></i> Redes Sociais</h2>
+            <ul>
+                <li><strong>WhatsApp:</strong> Use <code>~texto~</code> para riscar uma palavra.</li>
+                <li><strong>Insta:</strong> Silencia contas sem deixar de seguir para limpar o feed.</li>
+                <li><strong>Youtube:</strong> Pressiona <code>K</code> para pausar ou <code>J/L</code> para saltar 10s.</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Prisci.com - Domina a tecnologia.
+</footer>
+
+<script>
+    // Sistema de Pesquisa
+    function searchTech() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let card of cards) {
+            let content = card.getAttribute('data-category') + card.innerText.toLowerCase();
+            card.style.display = content.includes(input) ? "" : "none";
+        }
+    }
+
+    // Sistema de Dica do Dia
+    const dicas = [
+        "Usa 'Win + V' para ver tudo o que copiaste hoje.",
+        "Sabias que podes carregar o telemóvel mais rápido no Modo Avião?",
+        "No Chrome, 'Ctrl + Shift + T' recupera aquela aba que fechaste sem querer.",
+        "Limpa o teu ecrã com um pano de microfibra para evitar riscos.",
+        "Pressiona 'Espaço' para rolar uma página web para baixo rapidamente."
+    ];
+    document.getElementById('tipText').innerText = dicas[Math.floor(Math.random() * dicas.length)];
+</script>
+
+</body>
+</html>
